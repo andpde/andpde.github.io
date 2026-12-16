@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://andpde.github.io/sitemap.xml
