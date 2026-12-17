@@ -13,6 +13,25 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=slate-1">
+  <style>
+    .join-intro {
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+      align-items:center;
+      gap:clamp(2rem,4vw,3.75rem);
+    }
+    .join-copy p {max-width:74ch}
+    .join-intro .group-logo {display:block;width:min(90%,29.7rem);margin-inline:auto;cursor:zoom-in}
+    .group-logo img {width:100%;height:auto}
+    @media (max-width:880px) {
+      .join-intro {grid-template-columns:minmax(0,1fr);gap:.8rem}
+      .join-intro + .block {margin-top:1.2rem}
+    }
+    @media print {
+      .join-intro {display:block}
+      .join-intro .group-logo {display:none}
+    }
+  </style>
   <script src="site.js" defer></script>
 </head>
 <body class="job-opportunities">
@@ -43,10 +62,15 @@
       </div>
     </section>
     <div class="container page-content">
-      <section class="block">
-        <h2>Join andPDE</h2>
-        <p>We welcome enquiries from prospective PhD students and postdoctoral researchers interested in partial differential equations, fluid mechanics or kinetic theory. Our members in Seville and Granada can host fellowship applications.</p>
-        <p>Please contact a <a href="members.html">group member</a> working in your area well before the call deadline. If you are unsure whom to approach, write to <a href="mailto:mathandpde@gmail.com?subject=Research%20opportunities%20at%20andPDE">mathandpde@gmail.com</a>.</p>
+      <section class="block join-intro">
+        <div class="join-copy">
+          <h2>Join andPDE</h2>
+          <p>We welcome enquiries from prospective PhD students and postdoctoral researchers interested in partial differential equations, fluid mechanics or kinetic theory. Our members in Seville and Granada can host fellowship applications.</p>
+          <p>Please contact a <a href="members.html">group member</a> working in your area well before the call deadline. If you are unsure whom to approach, write to <a href="mailto:mathandpde@gmail.com?subject=Research%20opportunities%20at%20andPDE">mathandpde@gmail.com</a>.</p>
+        </div>
+        <a class="group-logo" href="assets/andpde-logo-light.png" target="_blank" rel="noopener" title="View the full-size logo" aria-label="Open the full-size andPDE logo in a new tab">
+          <img src="assets/andpde-logo-light.png" alt="&amp;PDE with Andalusian below the ampersand" width="1280" height="444">
+        </a>
       </section>
       <section class="block">
         <h2>Fellowship programmes</h2>
