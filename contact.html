@@ -13,6 +13,45 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=slate-1">
+  <style>
+    /* Local to Contact. The colour palette and typefaces come from the shared stylesheet. */
+    .visiting h2 {margin-bottom:.75rem}
+    .visiting .group-mail {display:inline-flex;align-items:center;vertical-align:middle;gap:0 .7rem;margin:0 0 0 .25em;max-width:100%}
+    .visiting .group-mail a {font-size:inherit}
+    .visiting .copy {padding:.25rem 0;color:var(--muted)}
+    .visiting .copy:hover {color:var(--navy)}
+    .visiting .copy span {font-size:.875rem}
+    .campuses {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:2.2rem clamp(2.25rem,5vw,4.5rem);
+      margin-top:clamp(1rem,1.8vw,1.45rem)
+    }
+    .campuses article {display:flex;flex-direction:column;min-width:0;break-inside:avoid;container-type:inline-size}
+    .skyline {width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;mix-blend-mode:multiply}
+    .campuses h2 {margin:.8rem 0 .6rem}
+    .campuses address a {color:inherit;text-decoration-color:var(--line)}
+    .campuses address a:hover,.campuses address a:focus-visible {color:var(--link);text-decoration-color:currentColor}
+    .campuses .links {margin-top:auto;padding-top:1.35rem;gap:.45rem 1.35rem}
+    .campuses .links a {position:relative}
+    @container (min-width:21rem) {
+      .campuses .links a:not(:last-child)::after {
+        content:"";position:absolute;top:50%;right:-.76rem;
+        width:3px;height:3px;border-radius:50%;background:var(--muted)
+      }
+    }
+    @media (max-width:1040px) {
+      .visiting .group-mail {display:flex;width:fit-content;margin:.28rem 0 0}
+    }
+    @media (max-width:760px) {
+      .campuses {grid-template-columns:minmax(0,1fr);margin-top:1.25rem}
+      .campuses .links {padding-top:.95rem}
+      .campuses .links a {padding-block:.3rem}
+    }
+    @media print {
+      .campuses {grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+    }
+  </style>
   <script src="site.js" defer></script>
 </head>
 <body class="contact">
@@ -43,37 +82,49 @@
       </div>
     </section>
     <div class="container page-content">
-      <section class="block contact-intro">
-        <div>
-          <h2>Get in touch</h2>
-          <p>For general enquiries, research visits and seminar proposals, email the group.</p>
-          <div class="group-mail">
+      <section class="visiting" aria-labelledby="visiting">
+        <h2 id="visiting">Visiting andPDE</h2>
+        <p>For general enquiries, research visits and seminar proposals, email the group.
+          <span class="group-mail">
             <a href="mailto:mathandpde@gmail.com">mathandpde@gmail.com</a>
-            <button type="button" class="copy" aria-label="Copy email address" hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg>
+            <button type="button" class="copy" aria-label="Copy email address" title="Copy email address" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg>
               <span aria-live="polite">Copy email</span>
             </button>
-          </div>
-          <p>For a specific research question, contact a researcher directly through the <a href="members.html">member directory</a>.</p>
-        </div>
-        <a class="contact-logo" href="assets/andpde-logo-light.png" aria-label="View the full-size andPDE logo">
-          <img src="assets/andpde-logo-light.png" alt="&amp;PDE with Andalusian below the ampersand" width="1280" height="444">
-        </a>
+          </span>
+        </p>
       </section>
-      <section class="block">
-        <h2>Our locations</h2>
-        <div class="columns">
-          <article>
-            <h3>Universidad de Sevilla</h3>
-            <address>Departamento de Análisis Matemático<br>Facultad de Matemáticas<br>Calle Tarfia s/n, Campus Reina Mercedes<br>41012 Sevilla, Spain</address>
-            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Facultad%20de%20Matem%C3%A1ticas%2C%20Universidad%20de%20Sevilla%2C%20Spain">View on map</a><a href="https://matematicas.us.es/">Faculty website</a><a href="https://www.us.es/">University</a></div>
-          </article>
-          <article>
-            <h3>Universidad de Granada</h3>
-            <address>Departamento de Matemática Aplicada<br>Facultad de Ciencias<br>Campus de Fuentenueva s/n<br>18071 Granada, Spain</address>
-            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Facultad%20de%20Ciencias%2C%20Universidad%20de%20Granada%2C%20Spain">View on map</a><a href="https://fciencias.ugr.es/">Faculty website</a><a href="https://www.ugr.es/">University</a></div>
-          </article>
-        </div>
+      <section class="campuses" aria-label="Our locations">
+        <article aria-labelledby="sevilla">
+          <img class="skyline" src="assets/sevilla-river.webp" width="2172" height="663" alt="The Giralda and Torre del Oro reflected in the Guadalquivir in Sevilla">
+          <h2 id="sevilla" lang="es">Sevilla</h2>
+          <address lang="es">
+            <strong><a href="https://www.us.es/">Universidad de Sevilla</a></strong><br>
+            Departamento de Análisis Matemático<br>
+            <a href="https://matematicas.us.es/">Facultad de Matemáticas</a>, Campus Reina Mercedes<br>
+            Calle Tarfia s/n, 41012 Sevilla, <span lang="en">Spain</span>
+          </address>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Facultad%20de%20Matem%C3%A1ticas%2C%20Universidad%20de%20Sevilla%2C%20Spain" aria-label="Map of the Faculty of Mathematics in Sevilla">Map</a>
+            <a href="members.html?place=seville" aria-label="Local members in Sevilla">Local members</a>
+            <a href="https://imus.us.es/?lang=GB">IMUS calendar</a>
+          </div>
+        </article>
+        <article aria-labelledby="granada">
+          <img class="skyline" src="assets/granada-skyline.webp" width="2172" height="724" alt="The Alhambra in Granada with the Sierra Nevada behind it">
+          <h2 id="granada" lang="es">Granada</h2>
+          <address lang="es">
+            <strong><a href="https://www.ugr.es/">Universidad de Granada</a></strong><br>
+            Departamento de Matemática Aplicada<br>
+            <a href="https://fciencias.ugr.es/">Facultad de Ciencias</a>, Campus de Fuentenueva<br>
+            18071 Granada, <span lang="en">Spain</span>
+          </address>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Facultad%20de%20Ciencias%2C%20Universidad%20de%20Granada%2C%20Spain" aria-label="Map of the Faculty of Sciences in Granada">Map</a>
+            <a href="members.html?place=granada" aria-label="Local members in Granada">Local members</a>
+            <a href="https://www.ugr.es/~sed/">Seminar programme</a>
+          </div>
+        </article>
       </section>
     </div>
   </main>
